@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أضف منتجك - esey shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Enhanced styling for add product page */
+        .add-product-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .add-product-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .add-product-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .add-product-header img {
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .add-product-header h2 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .add-product-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .images-upload-section {
+            border: 3px dashed #cbd5e0;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            background: #f7fafc;
+            transition: all 0.3s;
+        }
+
+        .images-upload-section:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .images-upload-section i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 16px;
+        }
+
+        .images-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .image-preview-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+        }
+
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-image-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .remove-image-btn:hover {
+            background: #dc2626;
+            transform: scale(1.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 24px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .add-product-card {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="add-product-container">
+        <div class="add-product-card">
+            <div class="add-product-header">
+                <a href="index.html">
+                    <img src="/public/images/chatgpt-20image-2010-20-d9-8a-d9-86-d8-a7-d9-8a-d8-b1-202026-d8-8c-2008-22-19-20-d9-85.png" alt="esey shop">
+                </a>
+                <h2>أضف منتجك للبيع</h2>
+                <p style="color: #718096;">اعرض منتجاتك أمام الآلاف من المشترين</p>
+            </div>
+            
+            <form id="addProductForm" class="add-product-form">
+                <div class="form-group">
+                    <label><i class="fas fa-box"></i> اسم المنتج</label>
+                    <input type="text" id="productName" required placeholder="أدخل اسم المنتج">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> الوصف</label>
+                    <textarea id="productDescription" rows="4" required placeholder="اكتب وصف تفصيلي للمنتج"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> السعر (دينار)</label>
+                        <input type="number" id="productPrice" step="0.01" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-list"></i> القسم</label>
+                        <select id="productCategory" required>
+                            <option value="">اختر القسم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- New multiple images upload section -->
+                <div class="form-group">
+                    <label><i class="fas fa-images"></i> صور المنتج (حتى 10 صور)</label>
+                    <div class="images-upload-section" onclick="document.getElementById('productImages').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p style="margin: 0; font-weight: 600; color: #4a5568;">اضغط لاختيار الصور</p>
+                        <p style="margin: 8px 0 0 0; font-size: 14px; color: #a0aec0;">يمكنك اختيار حتى 10 صور</p>
+                        <input type="file" id="productImages" multiple accept="image/*" style="display: none;" onchange="handleImageSelect(event)">
+                    </div>
+                    <div id="imagesPreview" class="images-preview"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-building"></i> اسم الشركة (اختياري)</label>
+                        <input type="text" id="companyName" placeholder="اسم شركتك">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                        <input type="tel" id="productPhone" required placeholder="+962...">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fab fa-whatsapp"></i> واتساب</label>
+                        <input type="tel" id="productWhatsapp" placeholder="+962...">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fab fa-facebook"></i> فيسبوك</label>
+                        <input type="url" id="productFacebook" placeholder="https://facebook.com/...">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>نشر المنتج</span>
+                </button>
+
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للصفحة الرئيسية</span>
+                </a>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        let selectedImages = [];
+
+        // Load categories
+        function loadCategories() {
+            const categories = JSON.parse(localStorage.getItem('categories') || '[]');
+            const select = document.getElementById('productCategory');
+            select.innerHTML = '<option value="">اختر القسم</option>' + 
+                categories.map(cat => `<option value="${cat.id}">${cat.name_ar}</option>`).join('');
+        }
+
+        function handleImageSelect(event) {
+            const files = Array.from(event.target.files);
+            
+            if (files.length + selectedImages.length > 10) {
+                alert('يمكنك اختيار 10 صور كحد أقصى');
+                return;
+            }
+
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        selectedImages.push(e.target.result);
+                        displayImages();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function displayImages() {
+            const container = document.getElementById('imagesPreview');
+            container.innerHTML = selectedImages.map((img, index) => `
+                <div class="image-preview-item">
+                    <img src="${img}" alt="صورة ${index + 1}">
+                    <button type="button" class="remove-image-btn" onclick="removeImage(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeImage(index) {
+            selectedImages.splice(index, 1);
+            displayImages();
+        }
+
+        document.getElementById('addProductForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user) {
+                alert('يجب تسجيل الدخول أولاً');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (selectedImages.length === 0) {
+                alert('يرجى اختيار صورة واحدة على الأقل');
+                return;
+            }
+
+            const products = JSON.parse(localStorage.getItem('userProducts') || '[]');
+            const productId = Date.now();
+            
+            const newProduct = {
+                id: productId,
+                user_id: user.id,
+                name: document.getElementById('productName').value,
+                description: document.getElementById('productDescription').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                category_id: parseInt(document.getElementById('productCategory').value),
+                company_name: document.getElementById('companyName').value,
+                phone: document.getElementById('productPhone').value,
+                whatsapp: document.getElementById('productWhatsapp').value,
+                facebook: document.getElementById('productFacebook').value,
+                views: 0,
+                is_active: true,
+                created_at: new Date().toISOString()
+            };
+
+            products.push(newProduct);
+            localStorage.setItem('userProducts', JSON.stringify(products));
+
+            // Save images
+            const productImages = JSON.parse(localStorage.getItem('productImages') || '[]');
+            selectedImages.forEach((img, index) => {
+                productImages.push({
+                    id: Date.now() + index,
+                    product_id: productId,
+                    image_url: img,
+                    is_primary: index === 0,
+                    display_order: index + 1
+                });
+            });
+            localStorage.setItem('productImages', JSON.stringify(productImages));
+
+            alert('تم إضافة المنتج بنجاح! سيظهر للجميع الآن');
+            window.location.href = 'free-market.html';
+        });
+
+        document.addEventListener('DOMContentLoaded', loadCategories);
+    </script>
+</body>
+</html>

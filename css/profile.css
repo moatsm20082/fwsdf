@@ -1,0 +1,229 @@
+/* New profile page styling */
+.profile-main {
+  padding: 80px 0;
+  min-height: calc(100vh - 200px);
+}
+
+.profile-content {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+}
+
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-picture-section {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 32px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--gray);
+}
+
+.profile-picture {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+}
+
+.profile-picture img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary);
+}
+
+.edit-picture-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  border: 3px solid var(--white);
+  cursor: pointer;
+  font-size: 18px;
+  transition: var(--transition);
+}
+
+.edit-picture-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.1);
+}
+
+.profile-picture-section h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.profile-picture-section p {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.profile-nav {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--gray);
+}
+
+.profile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: 10px;
+  transition: var(--transition);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.profile-nav-link:last-child {
+  margin-bottom: 0;
+}
+
+.profile-nav-link:hover,
+.profile-nav-link.active {
+  background: var(--gradient-1);
+  color: var(--white);
+}
+
+.profile-nav-link i {
+  font-size: 18px;
+}
+
+.profile-main-content {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--gray);
+}
+
+.profile-section {
+  display: none;
+}
+
+.profile-section.active {
+  display: block;
+}
+
+.profile-section h3 {
+  font-size: 28px;
+  margin-bottom: 32px;
+  color: var(--dark);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.btn-save {
+  background: var(--gradient-1);
+  color: var(--white);
+  border: none;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 200px;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card {
+  border: 2px solid var(--gray);
+  border-radius: 12px;
+  padding: 24px;
+  transition: var(--transition);
+}
+
+.order-card:hover {
+  border-color: var(--primary);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray);
+}
+
+.order-id {
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.order-status {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.order-status.pending {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+}
+
+.order-status.processing {
+  background: rgba(33, 150, 243, 0.1);
+  color: #2196f3;
+}
+
+.order-status.shipped {
+  background: rgba(156, 39, 176, 0.1);
+  color: #9c27b0;
+}
+
+.order-status.delivered {
+  background: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+}
+
+.order-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .profile-content {
+    grid-template-columns: 1fr;
+  }
+}

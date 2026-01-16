@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة كوبونات الخصم - Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Enhanced coupon management styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #f1f5f9;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: #64748b;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 32px;
+            font-size: 28px;
+            font-weight: 900;
+            color: #1e293b;
+        }
+
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-badge.active {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+        }
+
+        .status-badge.inactive {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .btn-toggle,
+        .btn-delete {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-toggle {
+            color: #667eea;
+        }
+
+        .btn-toggle:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-delete {
+            color: #ef4444;
+        }
+
+        .btn-delete:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <img src="/images/chatgpt-20image-2010-20-d9-8a-d9-86-d8-a7-d9-8a-d8-b1-202026-d8-8c-2008-22-19-20-d9-85.png" alt="esey shop">
+            </div>
+            <nav class="admin-nav">
+                <a href="dashboard.html"><i class="fas fa-chart-line"></i> الإحصائيات</a>
+                <a href="products.html"><i class="fas fa-box"></i> إدارة المنتجات</a>
+                <a href="categories.html"><i class="fas fa-list"></i> إدارة الأقسام</a>
+                <a href="coupons.html" class="active"><i class="fas fa-tag"></i> كوبونات الخصم</a>
+                <a href="orders.html"><i class="fas fa-shopping-bag"></i> الطلبات</a>
+                <a href="../index.html"><i class="fas fa-home"></i> العودة للموقع</a>
+            </nav>
+        </aside>
+        
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1><i class="fas fa-tag"></i> إدارة كوبونات الخصم</h1>
+                <button class="btn-primary" onclick="openAddCouponModal()">
+                    <i class="fas fa-plus"></i> إضافة كوبون جديد
+                </button>
+            </header>
+            
+            <div class="admin-section">
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>الكود</th>
+                                <th>نسبة الخصم</th>
+                                <th>مبلغ الخصم</th>
+                                <th>عدد الاستخدامات</th>
+                                <th>تاريخ الانتهاء</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="couponsTable">
+                            <tr>
+                                <td colspan="7" style="text-align: center;">جاري التحميل...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Coupon Modal -->
+    <div id="addCouponModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAddCouponModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2>إضافة كوبون خصم جديد</h2>
+
+            <form id="addCouponForm" class="admin-form">
+                <div class="form-group">
+                    <label>كود الخصم</label>
+                    <input type="text" id="couponCode" required placeholder="مثال: SUMMER2026">
+                </div>
+
+                <div class="form-group">
+                    <label>نوع الخصم</label>
+                    <select id="discountType" onchange="toggleDiscountType()">
+                        <option value="percentage">نسبة مئوية</option>
+                        <option value="amount">مبلغ ثابت</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="percentageGroup">
+                    <label>نسبة الخصم (%)</label>
+                    <input type="number" id="discountPercentage" min="1" max="100" placeholder="مثال: 20">
+                </div>
+
+                <div class="form-group" id="amountGroup" style="display: none;">
+                    <label>مبلغ الخصم (د.أ)</label>
+                    <input type="number" id="discountAmount" min="0" step="0.01" placeholder="مثال: 10">
+                </div>
+
+                <div class="form-group">
+                    <label>الحد الأقصى للاستخدامات (اتركه فارغاً لعدد غير محدود)</label>
+                    <input type="number" id="maxUses" min="1" placeholder="مثال: 100">
+                </div>
+
+                <div class="form-group">
+                    <label>تاريخ الانتهاء</label>
+                    <input type="datetime-local" id="expiresAt">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-plus"></i> إضافة الكوبون
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        function loadCoupons() {
+            const coupons = JSON.parse(localStorage.getItem('discountCoupons') || '[]');
+            const tbody = document.getElementById('couponsTable');
+
+            if (coupons.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">لا توجد كوبونات</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = coupons.map(coupon => `
+                <tr>
+                    <td><strong>${coupon.code}</strong></td>
+                    <td>${coupon.discount_percentage ? coupon.discount_percentage + '%' : '-'}</td>
+                    <td>${coupon.discount_amount ? coupon.discount_amount + ' د.أ' : '-'}</td>
+                    <td>${coupon.current_uses || 0} / ${coupon.max_uses || '∞'}</td>
+                    <td>${coupon.expires_at ? new Date(coupon.expires_at).toLocaleDateString('ar') : 'غير محدد'}</td>
+                    <td>
+                        <span class="status-badge ${coupon.is_active ? 'active' : 'inactive'}">
+                            ${coupon.is_active ? 'نشط' : 'غير نشط'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-toggle" onclick="toggleCouponStatus(${coupon.id})">
+                            <i class="fas fa-toggle-${coupon.is_active ? 'on' : 'off'}"></i>
+                        </button>
+                        <button class="btn-delete" onclick="deleteCoupon(${coupon.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openAddCouponModal() {
+            document.getElementById('addCouponModal').classList.add('active');
+        }
+
+        function closeAddCouponModal() {
+            document.getElementById('addCouponModal').classList.remove('active');
+            document.getElementById('addCouponForm').reset();
+        }
+
+        function toggleDiscountType() {
+            const type = document.getElementById('discountType').value;
+            const percentageGroup = document.getElementById('percentageGroup');
+            const amountGroup = document.getElementById('amountGroup');
+
+            if (type === 'percentage') {
+                percentageGroup.style.display = 'block';
+                amountGroup.style.display = 'none';
+                document.getElementById('discountPercentage').required = true;
+                document.getElementById('discountAmount').required = false;
+            } else {
+                percentageGroup.style.display = 'none';
+                amountGroup.style.display = 'block';
+                document.getElementById('discountPercentage').required = false;
+                document.getElementById('discountAmount').required = true;
+            }
+        }
+
+        document.getElementById('addCouponForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const coupons = JSON.parse(localStorage.getItem('discountCoupons') || '[]');
+            const code = document.getElementById('couponCode').value.trim().toUpperCase();
+
+            if (coupons.find(c => c.code === code)) {
+                alert('هذا الكود مستخدم بالفعل');
+                return;
+            }
+
+            const discountType = document.getElementById('discountType').value;
+            const newCoupon = {
+                id: Date.now(),
+                code: code,
+                discount_percentage: discountType === 'percentage' ? parseInt(document.getElementById('discountPercentage').value) : null,
+                discount_amount: discountType === 'amount' ? parseFloat(document.getElementById('discountAmount').value) : null,
+                max_uses: document.getElementById('maxUses').value ? parseInt(document.getElementById('maxUses').value) : null,
+                current_uses: 0,
+                expires_at: document.getElementById('expiresAt').value || null,
+                is_active: true,
+                created_at: new Date().toISOString()
+            };
+
+            coupons.push(newCoupon);
+            localStorage.setItem('discountCoupons', JSON.stringify(coupons));
+
+            closeAddCouponModal();
+            loadCoupons();
+            alert('تم إضافة الكوبون بنجاح');
+        });
+
+        function toggleCouponStatus(id) {
+            const coupons = JSON.parse(localStorage.getItem('discountCoupons') || '[]');
+            const coupon = coupons.find(c => c.id === id);
+            if (coupon) {
+                coupon.is_active = !coupon.is_active;
+                localStorage.setItem('discountCoupons', JSON.stringify(coupons));
+                loadCoupons();
+            }
+        }
+
+        function deleteCoupon(id) {
+            if (confirm('هل تريد حذف هذا الكوبون؟')) {
+                let coupons = JSON.parse(localStorage.getItem('discountCoupons') || '[]');
+                coupons = coupons.filter(c => c.id !== id);
+                localStorage.setItem('discountCoupons', JSON.stringify(coupons));
+                loadCoupons();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCoupons);
+    </script>
+</body>
+</html>
